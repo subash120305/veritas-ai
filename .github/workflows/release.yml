@@ -1,0 +1,40 @@
+name: Create Extension Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Get version from tag
+        id: get_version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+      
+      - name: Create Extension ZIP
+        run: |
+          cd browser-extension
+          zip -r ../veritas-ai-extension-${{ steps.get_version.outputs.VERSION || 'latest' }}.zip . \
+            -x "*.DS_Store" \
+            -x "*.git*" \
+            -x "*.svg"
+      
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-zip
+          path: veritas-ai-extension-*.zip
+      
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: veritas-ai-extension-*.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

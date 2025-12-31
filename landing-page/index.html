@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERITAS AI - Real-Time Fact Checking for AI Responses</title>
+    <meta name="description"
+        content="A browser extension that fact-checks ChatGPT, Claude, Gemini and other AI responses in real-time using Wikipedia and Wikidata.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-icon">V</div>
+                <span class="logo-text">VERITAS</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="#tech">Technology</a>
+                <a href="https://github.com/subash120305/veritas-ai" target="_blank" class="nav-github">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Free & Open Source</span>
+            </div>
+
+            <h1 class="hero-title">
+                Stop AI
+                <span class="gradient-text">Hallucinations</span>
+                <br>Before They Spread
+            </h1>
+
+            <p class="hero-subtitle">
+                Real-time fact-checking for ChatGPT, Claude, Gemini, and more.
+                <br>Veritas AI highlights inaccurate claims instantly using Wikipedia & Wikidata.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#download" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download Extension
+                </a>
+                <a href="#how-it-works" class="btn btn-secondary">
+                    See How It Works
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Free & Open Source</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Data Collection</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">5+</span>
+                    <span class="stat-label">AI Platforms</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="browser-mockup">
+                <div class="browser-header">
+                    <div class="browser-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="browser-url">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        chat.openai.com
+                    </div>
+                </div>
+                <div class="browser-content">
+                    <div class="chat-message ai">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>The Eiffel Tower is <span class="highlight false">1,000 meters tall</span> and was built
+                                in <span class="highlight verified">1889</span>.</p>
+                            <p>Paris has a population of <span class="highlight verified">2.1 million</span> in the city
+                                proper.</p>
+                        </div>
+                    </div>
+                    <div class="veritas-badge">
+                        <div class="badge-icon">V</div>
+                        <div class="badge-stats">
+                            <span class="verified">2 Verified</span>
+                            <span class="false">1 False</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <div class="problem-content">
+                <h2 class="section-title">The Problem with AI</h2>
+                <p class="section-subtitle">
+                    Large Language Models confidently state incorrect information.
+                    This phenomenon, called "hallucination", affects all major AI assistants.
+                </p>
+
+                <div class="problem-examples">
+                    <div class="problem-card">
+                        <div class="problem-icon">💭</div>
+                        <h3>Confident but Wrong</h3>
+                        <p>AI models present false information with the same confidence as true facts, making errors
+                            hard to spot.</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">📚</div>
+                        <h3>Outdated Knowledge</h3>
+                        <p>Training data has cutoff dates, meaning recent events and statistics may be incorrect.</p>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">🔢</div>
+                        <h3>Numerical Errors</h3>
+                        <p>Statistics, dates, and measurements are particularly prone to hallucination.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Powerful Features</h2>
+            <p class="section-subtitle">Everything you need to verify AI responses in real-time.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <polyline points="9 12 11 14 15 10" />
+                        </svg>
+                    </div>
+                    <h3>Live Verification</h3>
+                    <p>Claims are checked against Wikipedia and Wikidata in real-time as AI responses appear.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="8" x2="12" y2="12" />
+                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                    </div>
+                    <h3>Inline Highlights</h3>
+                    <p>Color-coded highlights appear directly in AI responses. Green for verified, red for false.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                    </div>
+                    <h3>Stats Dashboard</h3>
+                    <p>Track verified vs false claims with a floating panel that shows verification statistics.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h3>Multi-Platform</h3>
+                    <p>Works on ChatGPT, Claude, Gemini, Perplexity, and Microsoft Copilot.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                    </div>
+                    <h3>Privacy First</h3>
+                    <p>All processing happens locally. Zero data collection. No account required.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </div>
+                    <h3>No Backend Required</h3>
+                    <p>The extension works completely standalone. No servers, no API keys, no setup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to verify AI responses.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Detect Claims</h3>
+                        <p>Veritas scans AI responses and extracts verifiable claims like dates, numbers, and facts.</p>
+                        <div class="step-code">
+                            <code>"Paris has a population of <span class="highlight">2.1 million</span>"</code>
+                            <code>→ population(paris, 2100000)</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Verify Facts</h3>
+                        <p>Each claim is checked against Wikipedia and Wikidata - the world's largest free knowledge
+                            bases.</p>
+                        <div class="step-code">
+                            <code>Wikipedia API → Paris</code>
+                            <code>→ Population: 2,102,650 ✓</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Highlight Results</h3>
+                        <p>Verified claims turn green, false claims turn red with corrections shown on hover.</p>
+                        <div class="step-visual">
+                            <span class="pill verified">✓ Verified</span>
+                            <span class="pill false">✗ False</span>
+                            <span class="pill uncertain">? Uncertain</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section class="platforms">
+        <div class="container">
+            <h2 class="section-title">Works Everywhere You Chat</h2>
+            <p class="section-subtitle">Compatible with all major AI assistants.</p>
+
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <div class="platform-icon">🤖</div>
+                    <h3>ChatGPT</h3>
+                    <span class="platform-url">chat.openai.com</span>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">🧠</div>
+                    <h3>Claude</h3>
+                    <span class="platform-url">claude.ai</span>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">✨</div>
+                    <h3>Gemini</h3>
+                    <span class="platform-url">gemini.google.com</span>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">🔍</div>
+                    <h3>Perplexity</h3>
+                    <span class="platform-url">perplexity.ai</span>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">💎</div>
+                    <h3>Copilot</h3>
+                    <span class="platform-url">copilot.microsoft.com</span>
+                </div>
+                <div class="platform-card coming-soon">
+                    <div class="platform-icon">🚀</div>
+                    <h3>More Coming</h3>
+                    <span class="platform-url">Request a platform</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Section -->
+    <section class="tech" id="tech">
+        <div class="container">
+            <h2 class="section-title">Powered By Science</h2>
+            <p class="section-subtitle">Built on cutting-edge research in neuro-symbolic AI and meta-cognition.</p>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>🧠 Neuro-Symbolic AI</h3>
+                    <p>Combines neural language models with symbolic logic for accurate fact verification.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>📚 Knowledge Graphs</h3>
+                    <p>Leverages Wikipedia and Wikidata - over 100 million structured facts.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>🔍 NLP Claim Extraction</h3>
+                    <p>Pattern matching and entity recognition to identify verifiable statements.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>⚡ Real-Time Processing</h3>
+                    <p>Instant verification without slowing down your browsing experience.</p>
+                </div>
+            </div>
+
+            <div class="research-banner">
+                <div class="research-content">
+                    <h3>Part of a Larger Research Project</h3>
+                    <p>Veritas AI is the practical application of the Meta-Cognitive Neuro-Symbolic Agent research
+                        project, exploring how AI systems can detect and correct their own errors.</p>
+                    <a href="https://github.com/subash120305/meta-cognitive-nesy-agent" target="_blank"
+                        class="btn btn-outline">
+                        View Research
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download" id="download">
+        <div class="container">
+            <div class="download-card">
+                <h2>Get Veritas AI</h2>
+                <p>Start fact-checking AI responses in under a minute.</p>
+
+                <div class="download-steps">
+                    <div class="download-step">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <h4>Download Extension</h4>
+                            <p>Click the button below to download the extension ZIP file.</p>
+                        </div>
+                    </div>
+                    <div class="download-step">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <h4>Open Chrome Extensions</h4>
+                            <p>Navigate to <code>chrome://extensions/</code> and enable Developer Mode.</p>
+                        </div>
+                    </div>
+                    <div class="download-step">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <h4>Load Unpacked</h4>
+                            <p>Click "Load unpacked" and select the extracted folder.</p>
+                        </div>
+                    </div>
+                    <div class="download-step">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <h4>Start Verifying!</h4>
+                            <p>Open ChatGPT or Claude and watch Veritas work its magic.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="download-buttons">
+                    <a href="https://github.com/subash120305/veritas-ai/releases/latest/download/veritas-ai-extension.zip"
+                        class="btn btn-primary btn-large">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Download for Chrome
+                    </a>
+                    <a href="https://github.com/subash120305/veritas-ai" target="_blank"
+                        class="btn btn-secondary btn-large">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                        View on GitHub
+                    </a>
+                </div>
+
+                <div class="download-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="16" x2="12" y2="12" />
+                        <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                    <span>Firefox support coming soon. No data collection. 100% open source.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <div class="logo-icon">V</div>
+                        <span class="logo-text">VERITAS</span>
+                    </a>
+                    <p>Bringing truth to AI conversations.</p>
+                </div>
+
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#how-it-works">How it Works</a>
+                        <a href="#download">Download</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <a href="https://github.com/subash120305/veritas-ai" target="_blank">GitHub</a>
+                        <a href="https://github.com/subash120305/veritas-ai/issues" target="_blank">Report Bug</a>
+                        <a href="#tech">Research</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">MIT License</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Veritas AI. Open source under MIT License.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/subash120305/veritas-ai" target="_blank" aria-label="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                    <a href="https://twitter.com/subash120305" target="_blank" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

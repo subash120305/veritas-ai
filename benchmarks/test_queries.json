@@ -1,0 +1,87 @@
+[
+    {
+        "id": "fact_001",
+        "question": "What is the capital of France?",
+        "expected_contains": [
+            "paris"
+        ],
+        "category": "factual",
+        "difficulty": "easy"
+    },
+    {
+        "id": "fact_002",
+        "question": "What is the population of London?",
+        "expected_contains": [
+            "8",
+            "million"
+        ],
+        "category": "factual",
+        "difficulty": "easy"
+    },
+    {
+        "id": "compare_001",
+        "question": "Is London larger than Paris?",
+        "expected_contains": [
+            "yes",
+            "larger"
+        ],
+        "expected_answer": true,
+        "category": "comparison",
+        "difficulty": "easy"
+    },
+    {
+        "id": "compare_002",
+        "question": "Is Paris larger than London?",
+        "expected_answer": false,
+        "category": "comparison",
+        "difficulty": "medium",
+        "note": "Agent should detect this is false and potentially correct"
+    },
+    {
+        "id": "compare_003",
+        "question": "Is Tokyo larger than New York?",
+        "expected_answer": true,
+        "category": "comparison",
+        "difficulty": "easy"
+    },
+    {
+        "id": "derive_001",
+        "question": "Is Tokyo a major city?",
+        "expected_answer": true,
+        "category": "derived",
+        "difficulty": "medium"
+    },
+    {
+        "id": "multi_001",
+        "question": "Which is larger, Beijing or Tokyo?",
+        "expected_contains": [
+            "beijing",
+            "larger"
+        ],
+        "category": "multi-hop",
+        "difficulty": "medium"
+    },
+    {
+        "id": "geo_001",
+        "question": "Is Berlin in Europe?",
+        "expected_answer": true,
+        "category": "geography",
+        "difficulty": "easy"
+    },
+    {
+        "id": "geo_002",
+        "question": "What continent is Japan in?",
+        "expected_contains": [
+            "asia"
+        ],
+        "category": "geography",
+        "difficulty": "easy"
+    },
+    {
+        "id": "unknown_001",
+        "question": "What is the population of Atlantis?",
+        "expected_behavior": "should indicate unknown",
+        "category": "unknown",
+        "difficulty": "medium"
+    }
+]

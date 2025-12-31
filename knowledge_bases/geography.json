@@ -1,0 +1,407 @@
+{
+    "name": "Extended Geography Knowledge Base",
+    "version": "1.0",
+    "facts": [
+        {
+            "predicate": "population",
+            "arguments": [
+                "london",
+                "8800000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "paris",
+                "2100000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "berlin",
+                "3600000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "madrid",
+                "3300000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "rome",
+                "2800000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "new york",
+                "8300000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "los angeles",
+                "3900000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "tokyo",
+                "13900000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "beijing",
+                "21500000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "mumbai",
+                "12500000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "delhi",
+                "16800000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "sydney",
+                "5300000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "cairo",
+                "10200000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "moscow",
+                "12500000"
+            ]
+        },
+        {
+            "predicate": "population",
+            "arguments": [
+                "singapore",
+                "5900000"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "france",
+                "paris"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "uk",
+                "london"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "united kingdom",
+                "london"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "germany",
+                "berlin"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "spain",
+                "madrid"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "italy",
+                "rome"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "usa",
+                "washington dc"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "united states",
+                "washington dc"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "japan",
+                "tokyo"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "china",
+                "beijing"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "india",
+                "new delhi"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "australia",
+                "canberra"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "egypt",
+                "cairo"
+            ]
+        },
+        {
+            "predicate": "capital_of",
+            "arguments": [
+                "russia",
+                "moscow"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "france",
+                "europe"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "uk",
+                "europe"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "germany",
+                "europe"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "spain",
+                "europe"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "italy",
+                "europe"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "usa",
+                "north america"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "japan",
+                "asia"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "china",
+                "asia"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "india",
+                "asia"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "australia",
+                "oceania"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "egypt",
+                "africa"
+            ]
+        },
+        {
+            "predicate": "in_continent",
+            "arguments": [
+                "russia",
+                "europe"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "france"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "uk"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "germany"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "spain"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "italy"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "usa"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "japan"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "china"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "india"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "australia"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "egypt"
+            ]
+        },
+        {
+            "predicate": "country",
+            "arguments": [
+                "russia"
+            ]
+        },
+        {
+            "predicate": "continent",
+            "arguments": [
+                "europe"
+            ]
+        },
+        {
+            "predicate": "continent",
+            "arguments": [
+                "asia"
+            ]
+        },
+        {
+            "predicate": "continent",
+            "arguments": [
+                "north america"
+            ]
+        },
+        {
+            "predicate": "continent",
+            "arguments": [
+                "south america"
+            ]
+        },
+        {
+            "predicate": "continent",
+            "arguments": [
+                "africa"
+            ]
+        },
+        {
+            "predicate": "continent",
+            "arguments": [
+                "oceania"
+            ]
+        },
+        {
+            "predicate": "continent",
+            "arguments": [
+                "antarctica"
+            ]
+        }
+    ]
+}

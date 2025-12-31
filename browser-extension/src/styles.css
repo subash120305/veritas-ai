@@ -1,0 +1,651 @@
+/*
+ * VERITAS AI - Browser Extension Styles
+ * 
+ * Color Palette: "Neon Terminal"
+ * - NOT the typical AI blue/purple/teal
+ * - Dark, edgy, terminal-inspired with warm neon accents
+ */
+
+/* ═══════════════════════════════════════════════════════════════
+   COLOR SYSTEM
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Core Colors */
+  --veritas-bg-deep: #0d0d0d;
+  --veritas-bg-dark: #1a1a1a;
+  --veritas-bg-card: #252525;
+  --veritas-bg-hover: #2d2d2d;
+  
+  /* Accent Colors - Warm Neons */
+  --veritas-coral: #ff6b6b;
+  --veritas-coral-dim: rgba(255, 107, 107, 0.15);
+  --veritas-mint: #4ecdc4;
+  --veritas-mint-dim: rgba(78, 205, 196, 0.15);
+  --veritas-gold: #ffd93d;
+  --veritas-gold-dim: rgba(255, 217, 61, 0.15);
+  --veritas-lime: #c3f73a;
+  --veritas-lime-dim: rgba(195, 247, 58, 0.15);
+  
+  /* Verification States */
+  --veritas-verified: #c3f73a;
+  --veritas-false: #ff6b6b;
+  --veritas-uncertain: #ffd93d;
+  --veritas-checking: #4ecdc4;
+  
+  /* Text Colors */
+  --veritas-text: #f5f5f5;
+  --veritas-text-dim: #888888;
+  --veritas-text-muted: #555555;
+  
+  /* Effects */
+  --veritas-glow-coral: 0 0 20px rgba(255, 107, 107, 0.3);
+  --veritas-glow-mint: 0 0 20px rgba(78, 205, 196, 0.3);
+  --veritas-glow-lime: 0 0 20px rgba(195, 247, 58, 0.3);
+  
+  /* Typography */
+  --veritas-font: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  --veritas-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  
+  /* Spacing */
+  --veritas-radius: 8px;
+  --veritas-radius-lg: 12px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MAIN PANEL (Floating sidebar)
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 340px;
+  max-height: calc(100vh - 160px);
+  background: var(--veritas-bg-dark);
+  border: 1px solid var(--veritas-bg-hover);
+  border-radius: var(--veritas-radius-lg);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  font-family: var(--veritas-font);
+  color: var(--veritas-text);
+  z-index: 999999;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.veritas-panel.collapsed {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.veritas-panel.collapsed:hover {
+  transform: scale(1.05);
+  box-shadow: var(--veritas-glow-mint);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HEADER
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: linear-gradient(
+    135deg,
+    var(--veritas-bg-deep) 0%,
+    var(--veritas-bg-dark) 100%
+  );
+  border-bottom: 1px solid var(--veritas-bg-hover);
+}
+
+.veritas-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.veritas-logo-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--veritas-coral) 0%, var(--veritas-gold) 100%);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--veritas-bg-deep);
+}
+
+.veritas-logo-text {
+  font-family: var(--veritas-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, var(--veritas-coral), var(--veritas-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.veritas-logo-badge {
+  font-size: 9px;
+  padding: 2px 6px;
+  background: var(--veritas-mint-dim);
+  color: var(--veritas-mint);
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.veritas-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.veritas-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--veritas-bg-card);
+  border: 1px solid var(--veritas-bg-hover);
+  border-radius: 6px;
+  color: var(--veritas-text-dim);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.veritas-btn:hover {
+  background: var(--veritas-bg-hover);
+  color: var(--veritas-text);
+  border-color: var(--veritas-coral);
+}
+
+.veritas-btn.active {
+  background: var(--veritas-coral-dim);
+  border-color: var(--veritas-coral);
+  color: var(--veritas-coral);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STATS BAR
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-stats {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--veritas-bg-deep);
+  border-bottom: 1px solid var(--veritas-bg-hover);
+}
+
+.veritas-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  background: var(--veritas-bg-card);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.veritas-stat:hover {
+  transform: translateY(-2px);
+}
+
+.veritas-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--veritas-font);
+}
+
+.veritas-stat-value.verified {
+  color: var(--veritas-lime);
+  text-shadow: var(--veritas-glow-lime);
+}
+
+.veritas-stat-value.false {
+  color: var(--veritas-coral);
+  text-shadow: var(--veritas-glow-coral);
+}
+
+.veritas-stat-value.uncertain {
+  color: var(--veritas-gold);
+}
+
+.veritas-stat-value.total {
+  color: var(--veritas-mint);
+}
+
+.veritas-stat-label {
+  font-size: 9px;
+  color: var(--veritas-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CLAIMS LIST
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-claims {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.veritas-claims::-webkit-scrollbar {
+  width: 6px;
+}
+
+.veritas-claims::-webkit-scrollbar-track {
+  background: var(--veritas-bg-deep);
+}
+
+.veritas-claims::-webkit-scrollbar-thumb {
+  background: var(--veritas-bg-hover);
+  border-radius: 3px;
+}
+
+.veritas-claims::-webkit-scrollbar-thumb:hover {
+  background: var(--veritas-text-muted);
+}
+
+.veritas-claim {
+  background: var(--veritas-bg-card);
+  border-radius: var(--veritas-radius);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.veritas-claim:hover {
+  transform: translateX(4px);
+  border-color: var(--veritas-bg-hover);
+}
+
+.veritas-claim.verified {
+  border-left: 3px solid var(--veritas-lime);
+}
+
+.veritas-claim.false {
+  border-left: 3px solid var(--veritas-coral);
+  background: var(--veritas-coral-dim);
+}
+
+.veritas-claim.uncertain {
+  border-left: 3px solid var(--veritas-gold);
+  background: var(--veritas-gold-dim);
+}
+
+.veritas-claim.checking {
+  border-left: 3px solid var(--veritas-mint);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.veritas-claim-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.veritas-claim-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.veritas-claim.verified .veritas-claim-icon {
+  background: var(--veritas-lime-dim);
+  color: var(--veritas-lime);
+}
+
+.veritas-claim.false .veritas-claim-icon {
+  background: var(--veritas-coral-dim);
+  color: var(--veritas-coral);
+}
+
+.veritas-claim.uncertain .veritas-claim-icon {
+  background: var(--veritas-gold-dim);
+  color: var(--veritas-gold);
+}
+
+.veritas-claim.checking .veritas-claim-icon {
+  background: var(--veritas-mint-dim);
+  color: var(--veritas-mint);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.veritas-claim-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.veritas-claim-text {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--veritas-text);
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.veritas-claim-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.veritas-claim-source {
+  font-size: 10px;
+  color: var(--veritas-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.veritas-claim-source a {
+  color: var(--veritas-mint);
+  text-decoration: none;
+}
+
+.veritas-claim-source a:hover {
+  text-decoration: underline;
+}
+
+.veritas-claim-confidence {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.veritas-claim.verified .veritas-claim-confidence {
+  background: var(--veritas-lime-dim);
+  color: var(--veritas-lime);
+}
+
+.veritas-claim.false .veritas-claim-confidence {
+  background: var(--veritas-coral-dim);
+  color: var(--veritas-coral);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CORRECTION CARD
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-correction {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--veritas-bg-deep);
+  border-radius: 6px;
+  border: 1px dashed var(--veritas-lime);
+}
+
+.veritas-correction-label {
+  font-size: 9px;
+  color: var(--veritas-lime);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.veritas-correction-text {
+  font-size: 11px;
+  color: var(--veritas-text);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INLINE HIGHLIGHTS (in AI response)
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-highlight {
+  position: relative;
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: all 0.2s ease;
+}
+
+.veritas-highlight.verified {
+  background: var(--veritas-lime-dim);
+  border-bottom: 2px solid var(--veritas-lime);
+}
+
+.veritas-highlight.false {
+  background: var(--veritas-coral-dim);
+  border-bottom: 2px solid var(--veritas-coral);
+  text-decoration: line-through;
+  text-decoration-color: var(--veritas-coral);
+}
+
+.veritas-highlight.uncertain {
+  background: var(--veritas-gold-dim);
+  border-bottom: 2px dotted var(--veritas-gold);
+}
+
+.veritas-highlight.checking {
+  background: var(--veritas-mint-dim);
+  border-bottom: 2px dotted var(--veritas-mint);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.veritas-highlight:hover {
+  filter: brightness(1.2);
+}
+
+/* Tooltip */
+.veritas-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  background: var(--veritas-bg-dark);
+  border: 1px solid var(--veritas-bg-hover);
+  border-radius: var(--veritas-radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  font-family: var(--veritas-font);
+  font-size: 11px;
+  color: var(--veritas-text);
+  white-space: nowrap;
+  z-index: 9999999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+}
+
+.veritas-highlight:hover .veritas-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.veritas-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--veritas-bg-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EMPTY STATE
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.veritas-empty-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--veritas-bg-card);
+  border-radius: 50%;
+  font-size: 24px;
+  color: var(--veritas-text-muted);
+}
+
+.veritas-empty-title {
+  font-family: var(--veritas-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--veritas-text);
+  margin-bottom: 8px;
+}
+
+.veritas-empty-desc {
+  font-size: 12px;
+  color: var(--veritas-text-muted);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-footer {
+  padding: 12px 16px;
+  background: var(--veritas-bg-deep);
+  border-top: 1px solid var(--veritas-bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.veritas-footer-text {
+  font-size: 10px;
+  color: var(--veritas-text-muted);
+}
+
+.veritas-footer-link {
+  font-size: 10px;
+  color: var(--veritas-coral);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.veritas-footer-link:hover {
+  text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FLOATING BADGE (Collapsed state)
+   ═══════════════════════════════════════════════════════════════ */
+
+.veritas-floating-badge {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--veritas-coral) 0%, var(--veritas-gold) 100%);
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--veritas-bg-deep);
+  font-weight: bold;
+}
+
+.veritas-floating-badge .count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: var(--veritas-coral);
+  color: white;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.5);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.veritas-panel {
+  animation: slideIn 0.3s ease-out;
+}
+
+.veritas-claim {
+  animation: slideIn 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.veritas-claim:nth-child(1) { animation-delay: 0.05s; }
+.veritas-claim:nth-child(2) { animation-delay: 0.1s; }
+.veritas-claim:nth-child(3) { animation-delay: 0.15s; }
+.veritas-claim:nth-child(4) { animation-delay: 0.2s; }
+.veritas-claim:nth-child(5) { animation-delay: 0.25s; }
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .veritas-panel {
+    width: 300px;
+    right: 10px;
+    top: 60px;
+  }
+}
