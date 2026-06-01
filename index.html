@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veritas AI — Intelligent Claim Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Balance scale SVG -->
+          <line x1="24" y1="4" x2="24" y2="44" stroke="#C49A22" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="6" y1="10" x2="42" y2="10" stroke="#1B3A6B" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Left pan rod -->
+          <line x1="10" y1="10" x2="6" y2="26" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="10" x2="14" y2="26" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round"/>
+          <!-- Right pan rod -->
+          <line x1="38" y1="10" x2="34" y2="26" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round"/>
+          <line x1="38" y1="10" x2="42" y2="26" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round"/>
+          <!-- Left pan -->
+          <path d="M4 27 Q10 31 16 27" stroke="#C49A22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Right pan -->
+          <path d="M32 27 Q38 31 44 27" stroke="#C49A22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Base -->
+          <path d="M18 44 L30 44" stroke="#1B3A6B" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Center pivot -->
+          <circle cx="24" cy="10" r="2.5" fill="#C49A22"/>
+        </svg>
+        <span class="logo-text"><span class="logo-navy">Veritas</span><span class="logo-gold">AI</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how-it-works">How it Works</a>
+        <a href="#features">Features</a>
+        <a href="#try">Try it</a>
+      </nav>
+      <a href="#try" class="btn btn-navy">Try Demo</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow">AI-Powered Fact-Checking</div>
+        <h1 class="hero-headline">Every Claim.<br /><em>Verified.</em></h1>
+        <p class="hero-sub">
+          Misinformation spreads faster than the truth. Veritas AI uses Retrieval-Augmented Generation to cross-reference every claim against a curated knowledge base — returning a sourced verdict in seconds, not days.
+        </p>
+        <div class="hero-actions">
+          <a href="#try" class="btn btn-navy">Run a Verification</a>
+          <a href="#how-it-works" class="btn btn-outline">See How it Works</a>
+        </div>
+        <div class="hero-trust">
+          <span class="award-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#C49A22" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Hackathon Excellence Award — Reva University
+          </span>
+        </div>
+      </div>
+      <div class="hero-card-wrap">
+        <!-- Verdict Card Mockup -->
+        <div class="verdict-card-mockup">
+          <div class="vcm-header">
+            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="24" y1="4" x2="24" y2="44" stroke="#C49A22" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="6" y1="10" x2="42" y2="10" stroke="#1B3A6B" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="24" cy="10" r="2" fill="#C49A22"/>
+              <line x1="10" y1="10" x2="6" y2="26" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="10" y1="10" x2="14" y2="26" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="38" y1="10" x2="34" y2="26" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="38" y1="10" x2="42" y2="26" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M4 27 Q10 31 16 27" stroke="#C49A22" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M32 27 Q38 31 44 27" stroke="#C49A22" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span>Veritas AI — Verification Report</span>
+          </div>
+          <div class="vcm-claim">
+            <span class="vcm-label">Claim</span>
+            <p>"The Great Wall of China is visible from space with the naked eye."</p>
+          </div>
+          <div class="vcm-verdict-row">
+            <span class="verdict-badge verdict-false">FALSE</span>
+            <div class="vcm-confidence">
+              <span class="vcm-label">Confidence</span>
+              <div class="conf-bar-wrap">
+                <div class="conf-bar" style="width: 94%"></div>
+              </div>
+              <span class="conf-pct">94%</span>
+            </div>
+          </div>
+          <div class="vcm-sources">
+            <span class="vcm-label">Sources</span>
+            <ul>
+              <li>
+                <span class="source-dot"></span>
+                NASA Astronaut Reports, 2003 — Leroy Chiao
+              </li>
+              <li>
+                <span class="source-dot"></span>
+                Scientific American, Vol. 289 — Visibility Study
+              </li>
+              <li>
+                <span class="source-dot"></span>
+                ESA Earth Observation Database
+              </li>
+            </ul>
+          </div>
+          <div class="vcm-footer">
+            <span class="vcm-tag">RAG-verified</span>
+            <span class="vcm-tag">3 sources cross-referenced</span>
+          </div>
+        </div>
+        <!-- second card, partially visible -->
+        <div class="verdict-card-mockup vcm-shadow">
+          <div class="vcm-header">
+            <span>Veritas AI — Verification Report</span>
+          </div>
+          <div class="vcm-claim">
+            <span class="vcm-label">Claim</span>
+            <p>"Solar panels work better in cold weather than hot weather."</p>
+          </div>
+          <div class="vcm-verdict-row">
+            <span class="verdict-badge verdict-true">TRUE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">The Misinformation Crisis<br />Demands a New Standard</h2>
+      <div class="cards-grid cards-3">
+
+        <div class="card card-problem">
+          <div class="card-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C49A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>Information Overload</h3>
+          <p>Billions of pieces of content are published daily. No human team can keep up with the velocity of modern information production.</p>
+        </div>
+
+        <div class="card card-problem">
+          <div class="card-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="1"/>
+            </svg>
+          </div>
+          <h3>Misinformation Spreads Fast</h3>
+          <p>False claims travel 6x faster than true ones on social networks. The damage is done before a correction ever surfaces.</p>
+        </div>
+
+        <div class="card card-problem">
+          <div class="card-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B3A6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3>Manual Fact-Checking Doesn't Scale</h3>
+          <p>Traditional fact-checkers average 10–15 verified articles per day. We need tools that can analyze thousands simultaneously.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-label">The Pipeline</div>
+      <h2 class="section-title">How Veritas AI Works</h2>
+      <p class="section-sub">A four-stage RAG pipeline that retrieves evidence before the model reasons — grounding every verdict in real sources.</p>
+      <div class="pipeline">
+
+        <div class="pipeline-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1B3A6B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <h3>Claim Input</h3>
+          <p>User submits any text statement — a headline, quote, or social post — for verification.</p>
+        </div>
+
+        <div class="pipeline-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C49A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1B3A6B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+          </div>
+          <h3>Evidence Retrieval</h3>
+          <p>RAG queries the curated knowledge base — academic papers, encyclopedias, verified news archives — for relevant passages.</p>
+        </div>
+
+        <div class="pipeline-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C49A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1B3A6B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h3>LLM Reasoning</h3>
+          <p>The language model receives the claim alongside retrieved evidence and reasons through agreement, contradiction, or insufficient data.</p>
+        </div>
+
+        <div class="pipeline-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C49A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1B3A6B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+            </svg>
+          </div>
+          <h3>Verdict + Sources</h3>
+          <p>A structured verdict (TRUE / FALSE / UNVERIFIABLE) is returned with a confidence score and full source citations.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VERDICT TYPES -->
+  <section class="section section-alt" id="try">
+    <div class="container">
+      <div class="section-label">Verdict System</div>
+      <h2 class="section-title">Three Possible Verdicts</h2>
+      <p class="section-sub">Every claim maps to one of three clearly-defined outcomes — no ambiguity, no hedging.</p>
+      <div class="cards-grid cards-3">
+
+        <div class="card verdict-card-type verdict-type-true">
+          <div class="verdict-badge-lg verdict-true">TRUE</div>
+          <h3>Verified True</h3>
+          <p>The claim is supported by retrieved evidence from credible, cross-referenced sources. Confidence score above threshold.</p>
+          <div class="verdict-example">"Humans share ~98.7% of their DNA with chimpanzees."</div>
+        </div>
+
+        <div class="card verdict-card-type verdict-type-false">
+          <div class="verdict-badge-lg verdict-false">FALSE</div>
+          <h3>Verified False</h3>
+          <p>The claim is directly contradicted by retrieved evidence. Sources explicitly refute the statement with documented proof.</p>
+          <div class="verdict-example">"The Great Wall is visible from space with the naked eye."</div>
+        </div>
+
+        <div class="card verdict-card-type verdict-type-unverifiable">
+          <div class="verdict-badge-lg verdict-unverifiable">UNVERIFIABLE</div>
+          <h3>Cannot Verify</h3>
+          <p>Insufficient evidence in the knowledge base, or the claim is a matter of opinion/prediction that cannot be fact-checked.</p>
+          <div class="verdict-example">"This policy will reduce inflation by 2026."</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HACKATHON -->
+  <section class="section hackathon-section">
+    <div class="container">
+      <div class="hackathon-banner">
+        <div class="hackathon-trophy">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="#C49A22" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="hackathon-text">
+          <div class="hackathon-award">Hackathon Excellence Award</div>
+          <div class="hackathon-detail">Reva University &nbsp;·&nbsp; Department of AIML &nbsp;·&nbsp; Batch 2022–26</div>
+          <p class="hackathon-desc">Veritas AI was recognized among the top projects at the Reva University AIML departmental hackathon, judged on innovation, technical depth, and real-world impact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVELOPER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <a href="#" class="logo">
+          <svg class="logo-icon logo-icon-sm" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="24" y1="4" x2="24" y2="44" stroke="#C49A22" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="6" y1="10" x2="42" y2="10" stroke="#1B3A6B" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="10" y1="10" x2="6" y2="26" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round"/>
+            <line x1="10" y1="10" x2="14" y2="26" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round"/>
+            <line x1="38" y1="10" x2="34" y2="26" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round"/>
+            <line x1="38" y1="10" x2="42" y2="26" stroke="#1B3A6B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4 27 Q10 31 16 27" stroke="#C49A22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M32 27 Q38 31 44 27" stroke="#C49A22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M18 44 L30 44" stroke="#1B3A6B" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="10" r="2.5" fill="#C49A22"/>
+          </svg>
+          <span class="logo-text"><span class="logo-navy">Veritas</span><span class="logo-gold">AI</span></span>
+        </a>
+      </div>
+      <div class="footer-dev">
+        <span class="footer-dev-label">Built by</span>
+        <strong class="footer-dev-name">Subash S</strong>
+        <div class="footer-links">
+          <a href="https://github.com/subash120305/veritasai" class="footer-link" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/subash-s-2004" class="footer-link" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; 2026 Veritas AI. Built for the Reva University AIML Hackathon.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
